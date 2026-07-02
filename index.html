@@ -1,0 +1,1165 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NOVAONE — LAYER 4: GOVERNANCE</title>
+    <!-- Tailwind CSS Play CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Inter Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        background: '#000000',
+                        panel: '#0D0D11',
+                        panelHover: '#131319',
+                        border: 'rgba(255, 255, 255, 0.05)',
+                        borderActive: 'rgba(0, 210, 255, 0.3)',
+                        primaryText: '#FFFFFF',
+                        secondaryText: '#8E8E93',
+                        accent: '#00D2FF',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #000000;
+            background-image: radial-gradient(circle at 1px 1px, rgba(255, 255, 255, 0.012) 1px, transparent 0);
+            background-size: 24px 24px;
+        }
+
+        /* Subtle premium radial background glow representing ecosystem boundaries */
+        .ambient-glow {
+            background-image: 
+                radial-gradient(circle at 15% 20%, rgba(0, 210, 255, 0.025) 0%, transparent 40%),
+                radial-gradient(circle at 85% 75%, rgba(139, 92, 246, 0.02) 0%, transparent 45%);
+        }
+
+        /* Keyboard accessibility visible focus */
+        *:focus-visible {
+            outline: 2px solid #00D2FF;
+            outline-offset: 2px;
+        }
+
+        /* Minimal scrollbars */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #000000;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1C1C22;
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #2C2C35;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased text-primaryText min-h-screen flex flex-col justify-between relative selection:bg-accent/20 selection:text-accent">
+
+    <!-- Global ambient lighting backwash -->
+    <div class="fixed inset-0 pointer-events-none ambient-glow -z-10"></div>
+
+    <!-- HEADER -->
+    <header class="w-full max-w-7xl mx-auto px-6 py-6 border-b border-border flex justify-between items-center relative z-10">
+        <div class="flex items-center gap-3">
+            <span class="text-xs font-semibold tracking-[0.25em] text-white">ProÆnix</span>
+            <span class="w-[1px] h-3 bg-border"></span>
+            <span class="text-[10px] font-mono tracking-widest text-accent uppercase">Gov.04</span>
+        </div>
+        <div class="text-right">
+            <span class="text-[10px] font-mono tracking-widest text-secondaryText uppercase">NovaOne — Layer 4 : Governance</span>
+        </div>
+    </header>
+
+    <!-- HERO (Explicitly framing the Hybrid Governance Architecture) -->
+    <section class="w-full max-w-7xl mx-auto px-6 pt-12 pb-6 text-center relative z-10">
+        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-border bg-panel/50 backdrop-blur-sm mb-4">
+            <span class="w-1.5 h-1.5 rounded-full bg-accent animate-pulse"></span>
+            <span class="text-[10px] tracking-[0.25em] font-semibold text-secondaryText uppercase">Hybrid Stewardship Framework</span>
+        </div>
+        <h1 class="text-3xl md:text-4xl font-light tracking-tight text-white mb-2">
+            Governance Layer
+        </h1>
+        <p class="text-xs md:text-sm text-secondaryText max-w-2xl mx-auto font-light leading-relaxed">
+            A hybrid model of centralized stewardship and decentralized consensus. Long-term owners participate directly in the continuous, structured evolution of the NovaOne ecosystem.
+        </p>
+    </section>
+
+    <!-- SPACIOUS FIVE-TAB SEGMENTED NAVIGATION BAR -->
+    <nav class="w-full max-w-5xl mx-auto px-6 mb-12 relative z-20" aria-label="Ecosystem workspace screen tabs">
+        <div class="bg-panel border border-border p-1 rounded-xl grid grid-cols-5 gap-1.5 text-[10px] md:text-xs font-mono">
+            <!-- Tab 1: Proposals -->
+            <button type="button" id="tab-proposals" class="tab-btn px-2 py-3 rounded-lg text-center tracking-wider transition-all duration-300 font-medium text-accent bg-accent/5 border border-accent/15 focus:outline-none flex flex-col md:flex-row justify-center items-center gap-1.5">
+                <span>01 // PROPOSALS</span>
+                <span id="badge-proposals" class="text-[9px] bg-accent/20 border border-accent/20 text-accent px-1.5 py-0.5 rounded-md">0</span>
+            </button>
+            <!-- Tab 2: Workspace -->
+            <button type="button" id="tab-workspace" class="tab-btn px-2 py-3 rounded-lg text-center tracking-wider text-secondaryText hover:text-white transition-all duration-300 border border-transparent hover:bg-white/5 focus:outline-none flex flex-col md:flex-row justify-center items-center gap-1.5">
+                <span>02 // EVALUATION</span>
+                <span id="badge-workspace-dot" class="w-1.5 h-1.5 rounded-full bg-secondaryText/40"></span>
+            </button>
+            <!-- Tab 3: Approved -->
+            <button type="button" id="tab-approved" class="tab-btn px-2 py-3 rounded-lg text-center tracking-wider text-secondaryText hover:text-white transition-all duration-300 border border-transparent hover:bg-white/5 focus:outline-none flex flex-col md:flex-row justify-center items-center gap-1.5">
+                <span>03 // APPROVED</span>
+                <span id="badge-approved" class="text-[9px] bg-white/5 border border-border text-secondaryText px-1.5 py-0.5 rounded-md">0</span>
+            </button>
+            <!-- Tab 4: Backlog -->
+            <button type="button" id="tab-backlog" class="tab-btn px-2 py-3 rounded-lg text-center tracking-wider text-secondaryText hover:text-white transition-all duration-300 border border-transparent hover:bg-white/5 focus:outline-none flex flex-col md:flex-row justify-center items-center gap-1.5">
+                <span>04 // BACKLOG</span>
+                <span id="badge-backlog" class="text-[9px] bg-white/5 border border-border text-secondaryText px-1.5 py-0.5 rounded-md">0</span>
+            </button>
+            <!-- Tab 5: Principles -->
+            <button type="button" id="tab-principles" class="tab-btn px-2 py-3 rounded-lg text-center tracking-wider text-secondaryText hover:text-white transition-all duration-300 border border-transparent hover:bg-white/5 focus:outline-none flex flex-col md:flex-row justify-center items-center gap-1.5">
+                <span>05 // PRINCIPLES</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- MASTER WORKSPACE CANVAS -->
+    <main class="w-full max-w-7xl mx-auto px-6 py-2 relative z-10 flex-grow">
+
+        <!-- SCREEN 1: PROPOSALS QUEUE -->
+        <section id="screen-proposals" class="space-y-6 transition-all duration-500 transform opacity-100 translate-y-0">
+            <div class="flex justify-between items-center border-b border-border pb-3">
+                <div class="flex items-center gap-2">
+                    <h2 class="text-xs font-semibold tracking-widest text-white uppercase">Active Proposals Waiting Review</h2>
+                    <span class="text-[9px] text-secondaryText font-mono">// LAYER 4</span>
+                </div>
+                <button id="btn-reseed" class="text-[10px] font-mono text-secondaryText hover:text-white transition-colors duration-200">
+                    // RESTORE DEMO SEEDS
+                </button>
+            </div>
+
+            <!-- Single column layout for simplified proposal card list -->
+            <div id="proposals-list" class="max-w-4xl mx-auto space-y-4">
+                <!-- Dynamically loaded active proposals -->
+            </div>
+        </section>
+
+        <!-- SCREEN 2: EVALUATION WORKSPACE -->
+        <section id="screen-workspace" class="space-y-6 transition-all duration-500 transform opacity-0 translate-y-4 hidden">
+            <div class="flex justify-between items-center border-b border-border pb-3">
+                <div class="flex items-center gap-2">
+                    <h2 class="text-xs font-semibold tracking-widest text-white uppercase">Evaluation Desk</h2>
+                    <span class="text-[9px] text-secondaryText font-mono">// COMPILATION</span>
+                </div>
+            </div>
+
+            <div class="max-w-3xl mx-auto">
+                <div id="workspace-panel" class="bg-panel border border-border rounded-xl p-6 md:p-8 relative min-h-[420px] overflow-hidden transition-all duration-300">
+                    
+                    <!-- Empty state -->
+                    <div id="workspace-empty" class="absolute inset-0 flex flex-col items-center justify-center p-6 text-center space-y-4">
+                        <div class="w-10 h-10 rounded-full border border-border flex items-center justify-center text-secondaryText">
+                            <svg class="w-4 h-4 opacity-40" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="text-xs font-semibold text-white uppercase tracking-wider mb-1">Select Proposal</h3>
+                            <p class="text-xs text-secondaryText max-w-xs mx-auto leading-relaxed font-light mb-4">
+                                Choose an active proposal from Tab 1 to load decision and evaluation parameters.
+                            </p>
+                            <button type="button" id="btn-goto-proposals" class="px-4 py-2 bg-black border border-border rounded-lg text-xs font-mono text-accent hover:border-accent/40 hover:text-white transition-all duration-200">
+                                View Active Proposals
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Selected details workspace form -->
+                    <div id="workspace-active" class="hidden space-y-6 animate-fade-in-up">
+                        
+                        <div class="space-y-3">
+                            <div class="flex justify-between items-start gap-4">
+                                <div class="space-y-1">
+                                    <h3 id="active-title" class="text-base font-semibold text-white"></h3>
+                                    <span id="active-category" class="text-[10px] font-mono text-accent tracking-widest uppercase"></span>
+                                </div>
+                                <div id="active-status-badge" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full border text-[9px] font-mono uppercase">
+                                    <span id="active-status-text"></span>
+                                </div>
+                            </div>
+
+                            <p id="active-description" class="text-xs text-white/80 leading-relaxed font-light"></p>
+
+                            <!-- Structural parameters details -->
+                            <div class="space-y-3">
+                                <div class="bg-black/40 border border-border rounded-lg p-3">
+                                    <span class="text-[9px] font-mono text-secondaryText block mb-1">PROPOSAL PURPOSE:</span>
+                                    <p id="active-purpose" class="text-xs text-secondaryText leading-relaxed font-light"></p>
+                                </div>
+                                <div class="bg-black/40 border border-border rounded-lg p-3">
+                                    <span class="text-[9px] font-mono text-secondaryText block mb-1">SYSTEM REASON:</span>
+                                    <p id="active-reason" class="text-xs text-secondaryText leading-relaxed font-light"></p>
+                                </div>
+                            </div>
+
+                            <div class="text-[9px] font-mono text-secondaryText/60 flex justify-between items-center">
+                                <span>PROPOSAL INITIATION DATE:</span>
+                                <span id="active-time" class="text-white/60"></span>
+                            </div>
+                        </div>
+
+                        <div class="h-[1px] bg-border"></div>
+
+                        <!-- Info review text guidelines -->
+                        <div class="bg-black/20 border border-border rounded-xl p-4 space-y-1">
+                            <h4 class="text-xs font-semibold text-white uppercase tracking-wider">Governance Review</h4>
+                            <p class="text-[11px] text-secondaryText leading-relaxed font-light">
+                                Governance exists to improve the NovaOne ecosystem while preserving its core principles. Governance evolves implementation. It does not replace principles.
+                            </p>
+                        </div>
+
+                        <!-- Evaluation Input comments area -->
+                        <div class="space-y-1.5">
+                            <label for="review-notes" class="block text-[10px] uppercase tracking-widest text-secondaryText font-medium">Reviewer Decision / Revision Notes</label>
+                            <textarea id="review-notes" placeholder="Specify decision contexts, revision comments, or rejection details here..."
+                                class="w-full h-16 bg-black border border-border rounded-lg px-3 py-2 text-xs text-white placeholder:text-secondaryText/30 focus:outline-none focus:border-accent/40 focus:ring-1 focus:ring-accent/10 transition-all duration-200 resize-none"></textarea>
+                        </div>
+
+                        <!-- Action Controls -->
+                        <div class="flex flex-col sm:flex-row justify-end gap-3 pt-2">
+                            <!-- Reject Proposal -->
+                            <button id="btn-reject" class="w-full sm:w-auto inline-flex justify-center items-center gap-2 px-5 py-3 rounded-lg border border-border bg-black text-xs font-mono uppercase tracking-wider text-secondaryText hover:border-red-500/20 hover:text-red-400 transition-all duration-200">
+                                <span>Reject Proposal</span>
+                            </button>
+
+                            <!-- Request Revision -->
+                            <button id="btn-revision" class="w-full sm:w-auto inline-flex justify-center items-center gap-2 px-5 py-3 rounded-lg border border-border bg-black text-xs font-mono uppercase tracking-wider text-secondaryText hover:border-yellow-500/20 hover:text-yellow-400 transition-all duration-200">
+                                <span>Request Revision</span>
+                            </button>
+                            
+                            <!-- Approve Proposal -->
+                            <button id="btn-approve" class="w-full sm:w-auto inline-flex justify-center items-center gap-2 px-5 py-3 rounded-lg border border-accent/20 bg-black text-xs font-mono uppercase tracking-wider text-accent hover:border-accent/50 hover:text-white transition-all duration-200">
+                                <span>Approve Proposal</span>
+                            </button>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SCREEN 3: APPROVED DECISIONS -->
+        <section id="screen-approved" class="space-y-6 transition-all duration-500 transform opacity-0 translate-y-4 hidden">
+            <div class="flex justify-between items-center border-b border-border pb-3">
+                <div class="flex items-center gap-2">
+                    <h2 class="text-xs font-semibold tracking-widest text-white uppercase">Approved Decisions Ledger</h2>
+                    <span class="text-[9px] text-secondaryText font-mono">// VERIFIED RESOLUTIONS</span>
+                </div>
+                <button id="btn-clear-archive" class="text-[10px] font-mono text-secondaryText hover:text-white transition-colors duration-200">
+                    // ERASE LEDGER
+                </button>
+            </div>
+
+            <div id="approved-grid" class="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-4">
+                <!-- Dynamically loaded approved decisions -->
+            </div>
+        </section>
+
+        <!-- SCREEN 4: BACKLOG -->
+        <section id="screen-backlog" class="space-y-8 transition-all duration-500 transform opacity-0 translate-y-4 hidden">
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                
+                <!-- Revision Requests -->
+                <div class="space-y-4">
+                    <div class="flex items-center gap-2 border-b border-border pb-3">
+                        <h3 class="text-xs font-semibold tracking-widest text-white uppercase">Revision Requests Queue</h3>
+                        <span id="badge-revisions" class="text-[10px] font-mono bg-white/5 border border-border px-1.5 py-0.5 rounded text-secondaryText">0</span>
+                    </div>
+                    <div id="revisions-list" class="space-y-3">
+                        <!-- Dynamically populated revision cards -->
+                    </div>
+                </div>
+
+                <!-- Archived Rejections -->
+                <div class="space-y-4">
+                    <div class="flex items-center gap-2 border-b border-border pb-3">
+                        <h3 class="text-xs font-semibold tracking-widest text-white uppercase">Archived Rejections</h3>
+                        <span id="badge-archived" class="text-[10px] font-mono bg-white/5 border border-border px-1.5 py-0.5 rounded text-secondaryText">0</span>
+                    </div>
+                    <div id="archived-list" class="space-y-3">
+                        <!-- Dynamically populated archived elements -->
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- SCREEN 5: PRINCIPLES & TELEMETRY -->
+        <section id="screen-principles" class="space-y-8 transition-all duration-500 transform opacity-0 translate-y-4 hidden">
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start max-w-5xl mx-auto">
+                
+                <!-- System Information Guidelines -->
+                <div class="bg-panel border border-border rounded-xl p-6 md:p-8 space-y-4">
+                    <h3 class="text-xs font-semibold tracking-wider text-white uppercase border-b border-border pb-3">
+                        NovaOne Governance Principles
+                    </h3>
+                    <ul class="space-y-3.5 text-xs text-secondaryText font-light leading-relaxed list-disc pl-4">
+                        <li><strong class="text-white font-medium">Hybrid Stewardship Architecture:</strong> Governance in NovaOne operates as a hybrid model of centralized administrative guidance and decentralized system verification, balancing organizational durability with owner alignment.</li>
+                        <li><strong class="text-white font-medium">Core Protection:</strong> Implementation modules change; core structural values remain immutable.</li>
+                        <li><strong class="text-white font-medium">Every decision is recorded:</strong> Every execution consensus sequence is committed and permanently archived in log files.</li>
+                        <li><strong class="text-white font-medium">Evolvable framework structures:</strong> Structural improvements preserve continuity while optimizing coordination lines.</li>
+                        <li><strong class="text-white font-medium">Consensus driven:</strong> Consensus follows technical feasibility and system resource metrics rather than speculative or high-weight token-voting models.</li>
+                    </ul>
+                </div>
+
+                <!-- Live Governance Timeline Feed -->
+                <div class="space-y-4">
+                    <h3 class="text-xs font-semibold tracking-widest text-white uppercase border-b border-border pb-3">
+                        Live Telemetry Timeline
+                    </h3>
+                    <div class="bg-panel border border-border rounded-xl p-6 min-h-[250px] relative overflow-hidden">
+                        <!-- Empty timeline state -->
+                        <div id="timeline-empty" class="absolute inset-0 flex flex-col items-center justify-center p-6 text-center">
+                            <p class="text-xs text-secondaryText font-light">Ecosystem logs quiet. Perform actions in the decision workspace desk to initialize timeline logging.</p>
+                        </div>
+                        <!-- Log feeds -->
+                        <div id="timeline-flow" class="space-y-6 relative border-l border-border pl-4 ml-2 hidden">
+                            <!-- Dynamic log blocks -->
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- CONSENSUS PROTOCOL SIMULATOR OVERLAY -->
+    <div id="simulation-overlay" class="fixed inset-0 z-50 flex items-center justify-center bg-black/95 backdrop-blur-md opacity-0 pointer-events-none transition-opacity duration-500">
+        <div class="bg-panel border border-border rounded-xl p-6 md:p-8 max-w-md w-full mx-4 space-y-6">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-2.5 h-2.5 rounded-full bg-accent animate-ping"></span>
+                    <h3 class="text-xs font-mono uppercase tracking-widest text-accent">Consensus Compiler</h3>
+                </div>
+                <span class="text-[9px] font-mono text-secondaryText">STAGE_4_EXEC</span>
+            </div>
+
+            <!-- Terminal logs -->
+            <div id="sim-terminal" class="bg-black/60 border border-border p-4 rounded-lg font-mono text-[10px] text-secondaryText space-y-1.5 h-36 overflow-y-auto">
+                <!-- Executing process logs -->
+            </div>
+
+            <!-- Visual Progress controls -->
+            <div class="space-y-2">
+                <div class="flex justify-between text-[9px] font-mono text-secondaryText">
+                    <span id="sim-status-label">Initializing governance logs...</span>
+                    <span id="sim-progress-num">0%</span>
+                </div>
+                <div class="w-full bg-border h-[2px] rounded-full overflow-hidden">
+                    <div id="sim-progress-bar" class="bg-accent h-full w-0 transition-all duration-200"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST NOTIFICATION -->
+    <div id="toast" class="fixed bottom-8 right-8 bg-panel border border-accent/20 text-white px-5 py-4 rounded-xl shadow-[0_0_24px_rgba(0,210,255,0.08)] flex items-center gap-3 transition-all duration-300 transform translate-y-12 opacity-0 pointer-events-none z-50">
+        <div id="toast-indicator" class="w-8 h-8 rounded-full bg-accent/10 border border-accent/20 flex items-center justify-center text-accent text-sm shrink-0">
+            ✓
+        </div>
+        <div>
+            <h5 id="toast-title" class="text-xs font-semibold text-white uppercase tracking-wider"></h5>
+            <p id="toast-desc" class="text-[10px] text-secondaryText mt-0.5"></p>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="w-full max-w-7xl mx-auto px-6 py-12 border-t border-border flex flex-col md:flex-row justify-between items-start md:items-center gap-6 mt-16 relative z-10">
+        <div class="space-y-1">
+            <span class="text-xs font-mono tracking-[0.2em] font-medium text-white">NovaOne Framework</span>
+            <p class="text-[10px] text-secondaryText">Layer 4 — Governance Console • Secure System Matrix</p>
+        </div>
+        <div class="text-left md:text-right max-w-xs space-y-1">
+            <p class="text-[10px] italic text-secondaryText font-light leading-relaxed">
+                "Ownership enables responsibility. Governance enables evolution."
+            </p>
+        </div>
+    </footer>
+
+    <!-- CORE MODULE: STATE ENGINE, CACHING & INTERACTIVE LOGIC -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+
+            // Static Seed Data matching realistic governance proposals
+            const initialSeeds = [
+                {
+                    id: 'prop-101',
+                    title: 'Improve Recognition Review Process',
+                    category: 'Process',
+                    description: 'Establish secondary peer-validation parameters on Layer 2 submissions to reduce consensus variance.',
+                    purpose: 'To ensure consensus accuracy and trust within the Acknowledgment Layer.',
+                    reason: 'High volume inputs require secondary structured review loops.',
+                    status: 'Ready For Decision',
+                    createdAt: new Date(Date.now() - 3600000 * 48).toISOString() // 48 Hours Ago
+                },
+                {
+                    id: 'prop-102',
+                    title: 'Add Environmental Contribution Category',
+                    category: 'Scope',
+                    description: 'Formulate a dedicated telemetry class for contributions directly improving energy capture metrics.',
+                    purpose: 'Acknowledge non-computational physical-layer assets.',
+                    reason: 'Ecosystem sustainability relies on physical resource balancing nodes.',
+                    status: 'Ready For Decision',
+                    createdAt: new Date(Date.now() - 3600000 * 72).toISOString() // 72 Hours Ago
+                },
+                {
+                    id: 'prop-103',
+                    title: 'Expand Research Contribution Guidelines',
+                    category: 'Standards',
+                    description: 'Incorporate peer-review validation templates for advanced physical sciences and white papers.',
+                    purpose: 'Structure technical literature validation routines.',
+                    reason: 'Ensures absolute academic integrity on Layer 0 intakes.',
+                    status: 'Under Discussion',
+                    createdAt: new Date(Date.now() - 3600000 * 96).toISOString() // 96 Hours Ago
+                },
+                {
+                    id: 'prop-104',
+                    title: 'Refine Ownership Evaluation Standards',
+                    category: 'Allocation',
+                    description: 'Modify the default Ownership Engine configuration parameters to handle fast-tracked node registrations.',
+                    purpose: 'Streamline infrastructure allocation steps.',
+                    reason: 'Accelerates network deployment across remote edge-clusters.',
+                    status: 'Pending Review',
+                    createdAt: new Date(Date.now() - 3600000 * 120).toISOString() // 120 Hours Ago
+                },
+                {
+                    id: 'prop-105',
+                    title: 'Improve Community Verification',
+                    category: 'Consensus',
+                    description: 'Enable proof-of-alignment metrics for decentralized regional ecosystem moderators.',
+                    purpose: 'Maintain human coordination trust factors.',
+                    reason: 'Protects communication bounds against bot orchestration vectors.',
+                    status: 'Ready For Decision',
+                    createdAt: new Date(Date.now() - 3600000 * 144).toISOString() // 144 Hours Ago
+                },
+                {
+                    id: 'prop-106',
+                    title: 'Archive Deprecated Governance Rule',
+                    category: 'Policy',
+                    description: 'Deprecate the redundant testing loops as they have been superseded by continuous consensus matrices.',
+                    purpose: 'Clean deprecated codebase guidelines.',
+                    reason: 'Consensus layer structures have achieved fully stable operational rates.',
+                    status: 'Under Discussion',
+                    createdAt: new Date(Date.now() - 3600000 * 168).toISOString() // 168 Hours Ago
+                }
+            ];
+
+            // Local Session State Machine
+            const state = {
+                proposals: [], // Active proposals list
+                approved: [],  // Approved decisions array
+                revisions: [], // Revisions requested array
+                archived: [],  // Rejected / Archived array
+                timeline: [],  // History events log
+                selectedId: null,
+                currentTab: 'proposals' // proposals, workspace, approved, backlog, principles
+            };
+
+            const statusStyles = {
+                'Pending Review': 'border-blue-500/20 bg-blue-500/5 text-blue-400',
+                'Under Discussion': 'border-yellow-500/20 bg-yellow-500/5 text-yellow-500',
+                'Ready For Decision': 'border-accent/25 bg-accent/5 text-accent'
+            };
+
+            // DOM Query References
+            const tabProposals = document.getElementById('tab-proposals');
+            const tabWorkspace = document.getElementById('tab-workspace');
+            const tabApproved = document.getElementById('tab-approved');
+            const tabBacklog = document.getElementById('tab-backlog');
+            const tabPrinciples = document.getElementById('tab-principles');
+
+            const badgeProposals = document.getElementById('badge-proposals');
+            const badgeWorkspaceDot = document.getElementById('badge-workspace-dot');
+            const badgeApproved = document.getElementById('badge-approved');
+            const badgeBacklog = document.getElementById('badge-backlog');
+
+            const screenProposals = document.getElementById('screen-proposals');
+            const screenWorkspace = document.getElementById('screen-workspace');
+            const screenApproved = document.getElementById('screen-approved');
+            const screenBacklog = document.getElementById('screen-backlog');
+            const screenPrinciples = document.getElementById('screen-principles');
+
+            const proposalsList = document.getElementById('proposals-list');
+
+            const workspaceEmpty = document.getElementById('workspace-empty');
+            const workspaceActive = document.getElementById('workspace-active');
+
+            const activeTitle = document.getElementById('active-title');
+            const activeCategory = document.getElementById('active-category');
+            const activeStatusBadge = document.getElementById('active-status-badge');
+            const activeStatusText = document.getElementById('active-status-text');
+            const activeDescription = document.getElementById('active-description');
+            const activePurpose = document.getElementById('active-purpose');
+            const activeReason = document.getElementById('active-reason');
+            const activeTime = document.getElementById('active-time');
+            const reviewNotesInput = document.getElementById('review-notes');
+
+            const btnApprove = document.getElementById('btn-approve');
+            const btnRevision = document.getElementById('btn-revision');
+            const btnReject = document.getElementById('btn-reject');
+            const btnReseed = document.getElementById('btn-reseed');
+            const btnClearArchive = document.getElementById('btn-clear-archive');
+            const btnGotoProposals = document.getElementById('btn-goto-proposals');
+
+            const approvedGrid = document.getElementById('approved-grid');
+            const revisionsList = document.getElementById('revisions-list');
+            const archivedList = document.getElementById('archived-list');
+
+            const badgeRevisions = document.getElementById('badge-revisions');
+            const badgeArchived = document.getElementById('badge-archived');
+
+            const timelineEmpty = document.getElementById('timeline-empty');
+            const timelineFlow = document.getElementById('timeline-flow');
+
+            const simOverlay = document.getElementById('simulation-overlay');
+            const simTerminal = document.getElementById('sim-terminal');
+            const simStatusLabel = document.getElementById('sim-status-label');
+            const simProgressNum = document.getElementById('sim-progress-num');
+            const simProgressBar = document.getElementById('sim-progress-bar');
+
+            const toast = document.getElementById('toast');
+            const toastIndicator = document.getElementById('toast-indicator');
+            const toastTitle = document.getElementById('toast-title');
+            const toastDesc = document.getElementById('toast-desc');
+
+            // --- TIME PARSERS ---
+            function parseRelativeTime(isoString) {
+                const elapsed = Math.floor((new Date() - new Date(isoString)) / 1000);
+                if (elapsed < 60) return 'Just now';
+                const minutes = Math.floor(elapsed / 60);
+                if (minutes < 60) return `${minutes}m ago`;
+                const hours = Math.floor(minutes / 60);
+                if (hours < 24) return `${hours}h ago`;
+                const days = Math.floor(hours / 24);
+                return `${days}d ago`;
+            }
+
+            function parseLocalTime(isoString) {
+                const date = new Date(isoString);
+                return date.toLocaleDateString([], { month: 'short', day: 'numeric', year: 'numeric' }) + ' • ' + date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+            }
+
+            // --- SEGMENTED TABS CONTROLLER SCREEN ENGINE ---
+            function switchTab(targetTab) {
+                const screens = {
+                    proposals: { btn: tabProposals, el: screenProposals },
+                    workspace: { btn: tabWorkspace, el: screenWorkspace },
+                    approved: { btn: tabApproved, el: screenApproved },
+                    backlog: { btn: tabBacklog, el: screenBacklog },
+                    principles: { btn: tabPrinciples, el: screenPrinciples }
+                };
+
+                // Remove styles from all buttons & screens
+                Object.keys(screens).forEach(key => {
+                    screens[key].btn.className = "tab-btn px-3 py-2.5 rounded-lg text-center tracking-wider text-secondaryText hover:text-white transition-all duration-300 border border-transparent hover:bg-white/5 focus:outline-none flex justify-center items-center gap-2";
+                    screens[key].el.classList.add('hidden', 'opacity-0', 'translate-y-4');
+                });
+
+                // Style active screen & button tab elements
+                state.currentTab = targetTab;
+                const active = screens[targetTab];
+                active.btn.className = "tab-btn px-2 py-3 rounded-lg text-center tracking-wider transition-all duration-300 font-medium text-accent bg-accent/5 border border-accent/15 focus:outline-none flex flex-col md:flex-row justify-center items-center gap-1.5";
+                active.el.classList.remove('hidden');
+                
+                // Fire transition delay animations
+                setTimeout(() => {
+                    active.el.classList.remove('opacity-0', 'translate-y-4');
+                    active.el.classList.add('opacity-100', 'translate-y-0');
+                }, 50);
+
+                syncTabIndicators();
+            }
+
+            function syncTabIndicators() {
+                badgeProposals.textContent = state.proposals.length;
+                badgeApproved.textContent = state.approved.length;
+                badgeBacklog.textContent = state.revisions.length + state.archived.length;
+
+                badgeRevisions.textContent = state.revisions.length;
+                badgeArchived.textContent = state.archived.length;
+
+                if (state.selectedId) {
+                    badgeWorkspaceDot.className = "w-1.5 h-1.5 rounded-full bg-accent animate-pulse";
+                } else {
+                    badgeWorkspaceDot.className = "w-1.5 h-1.5 rounded-full bg-secondaryText/40";
+                }
+            }
+
+            // --- LOCAL STORAGE PERSISTENCE CACHE ---
+            function fetchState() {
+                try {
+                    const cachedProps = localStorage.getItem('novaone_l4_proposals');
+                    const cachedApproved = localStorage.getItem('novaone_l4_approved');
+                    const cachedRevisions = localStorage.getItem('novaone_l4_revisions');
+                    const cachedArchived = localStorage.getItem('novaone_l4_archived');
+                    const cachedTimeline = localStorage.getItem('novaone_l4_timeline');
+
+                    if (cachedProps) {
+                        state.proposals = JSON.parse(cachedProps);
+                    } else {
+                        state.proposals = [...initialSeeds];
+                    }
+
+                    state.approved = cachedApproved ? JSON.parse(cachedApproved) : [];
+                    state.revisions = cachedRevisions ? JSON.parse(cachedRevisions) : [];
+                    state.archived = cachedArchived ? JSON.parse(cachedArchived) : [];
+                    state.timeline = cachedTimeline ? JSON.parse(cachedTimeline) : [];
+                } catch (e) {
+                    console.warn('Persistence read execution exception. Memory fallback applied.', e);
+                    state.proposals = [...initialSeeds];
+                }
+            }
+
+            function commitState() {
+                try {
+                    localStorage.setItem('novaone_l4_proposals', JSON.stringify(state.proposals));
+                    localStorage.setItem('novaone_l4_approved', JSON.stringify(state.approved));
+                    localStorage.setItem('novaone_l4_revisions', JSON.stringify(state.revisions));
+                    localStorage.setItem('novaone_l4_archived', JSON.stringify(state.archived));
+                    localStorage.setItem('novaone_l4_timeline', JSON.stringify(state.timeline));
+                } catch (e) {
+                    console.warn('Persistence write execution failure.', e);
+                }
+            }
+
+            // --- SUCCESS TOAST NOTIFICATION MATRIX ---
+            let toastTimer = null;
+            function triggerToast(title, desc, isWarning = false, isArchived = false) {
+                clearTimeout(toastTimer);
+                toastTitle.textContent = title;
+                toastDesc.textContent = desc;
+
+                toastIndicator.className = "w-8 h-8 rounded-full flex items-center justify-center text-sm shrink-0";
+                toast.className = "fixed bottom-8 right-8 bg-panel border text-white px-5 py-4 rounded-xl shadow-[0_0_24px_rgba(0,210,255,0.08)] flex items-center gap-3 transition-all duration-300 transform translate-y-12 opacity-0 pointer-events-none z-50";
+
+                if (isWarning) {
+                    toastIndicator.textContent = '⚠️';
+                    toastIndicator.classList.add('bg-yellow-500/10', 'border', 'border-yellow-500/20', 'text-yellow-400');
+                    toast.classList.add('border-yellow-500/20');
+                } else if (isArchived) {
+                    toastIndicator.textContent = '📁';
+                    toastIndicator.classList.add('bg-red-500/10', 'border', 'border-red-500/20', 'text-red-400');
+                    toast.classList.add('border-red-500/20');
+                } else {
+                    toastIndicator.textContent = '✓';
+                    toastIndicator.classList.add('bg-accent/10', 'border', 'border-accent/20', 'text-accent');
+                    toast.classList.add('border-accent/20');
+                }
+
+                toast.classList.remove('opacity-0', 'translate-y-12', 'pointer-events-none');
+                toast.classList.add('opacity-100', 'translate-y-0');
+
+                toastTimer = setTimeout(() => {
+                    toast.classList.remove('opacity-100', 'translate-y-0');
+                    toast.classList.add('opacity-0', 'translate-y-12', 'pointer-events-none');
+                }, 4000);
+            }
+
+            // --- CONSENSUS COMPILE SIMULATION TIMELINE ---
+            function runConsensusSimulation(proposal, statusName, onComplete) {
+                simOverlay.classList.remove('pointer-events-none');
+                simOverlay.classList.add('opacity-100');
+                simTerminal.innerHTML = '';
+
+                let steps = [];
+
+                if (statusName === 'Approved') {
+                    steps = [
+                        { time: 100, log: "INIT // Layer 4 Governance alignment handshakes..." },
+                        { time: 400, log: `RECV // Proposal detected: "${proposal.title}"...` },
+                        { time: 700, log: "VECT // Validating long-term owner consensus signatures..." },
+                        { time: 1000, log: "EXEC // Executing resolution compiler parameters..." },
+                        { time: 1300, log: "HASH // Generating cryptographical Decision ID tag..." },
+                        { time: 1650, log: "COMMIT // Permanently writing decision blocks inside local cache..." }
+                    ];
+                } else if (statusName === 'Revision Requested') {
+                    steps = [
+                        { time: 100, log: "ROLLBACK // Initiating proposal revision dispatch cycle..." },
+                        { time: 450, log: "RECV // Packaging metadata with attached revision directives..." },
+                        { time: 900, log: "MUTATE // Shifting proposal state index to REVISION_REQUIRED..." },
+                        { time: 1350, log: "CLEAN // Purging active workspace review channels..." }
+                    ];
+                } else {
+                    steps = [
+                        { time: 100, log: "ARCHIVE // Proposal deprecation parameters triggered..." },
+                        { time: 450, log: "RECV // Writing rejection context rationale inside records..." },
+                        { time: 900, log: "MUTATE // Archiving block allocation index..." },
+                        { time: 1350, log: "CLEAN // Finalizing system deprecation structures..." }
+                    ];
+                }
+
+                let currentProgress = 0;
+                const progressInterval = setInterval(() => {
+                    currentProgress += 5;
+                    if (currentProgress > 100) currentProgress = 100;
+
+                    simProgressNum.textContent = `${currentProgress}%`;
+                    simProgressBar.style.width = `${currentProgress}%`;
+
+                    if (currentProgress < 30) {
+                        simStatusLabel.textContent = "Reaching hybrid consensus...";
+                    } else if (currentProgress < 75) {
+                        simStatusLabel.textContent = "Compiling ledger manifest data...";
+                    } else {
+                        simStatusLabel.textContent = "Finalizing secure ledger commitment...";
+                    }
+
+                    if (currentProgress >= 100) {
+                        clearInterval(progressInterval);
+                    }
+                }, 90);
+
+                steps.forEach(step => {
+                    setTimeout(() => {
+                        const line = document.createElement('div');
+                        line.className = "text-white/80 font-mono tracking-wide animate-fade-in";
+                        const caretColor = statusName === 'Approved' ? 'text-accent/60' : (statusName === 'Revision Requested' ? 'text-yellow-500/60' : 'text-red-500/60');
+                        line.innerHTML = `<span class="${caretColor} mr-1.5">&gt;</span>${step.log}`;
+                        simTerminal.appendChild(line);
+                        simTerminal.scrollTop = simTerminal.scrollHeight;
+                    }, step.time);
+                });
+
+                setTimeout(() => {
+                    simOverlay.classList.add('pointer-events-none');
+                    simOverlay.classList.remove('opacity-100');
+                    onComplete();
+                }, 2100);
+            }
+
+            // --- RENDERING SUBSYSTEMS ---
+
+            // Screen 1: Render Proposals Queue List
+            function renderProposalsGrid() {
+                proposalsList.innerHTML = '';
+                badgeProposals.textContent = state.proposals.length;
+
+                if (state.proposals.length === 0) {
+                    proposalsList.innerHTML = `
+                        <div class="p-12 text-center bg-panel border border-border border-dashed rounded-xl space-y-3">
+                            <p class="text-xs text-secondaryText font-light">No active proposals waiting inside the active registry queue.</p>
+                            <p class="text-[10px] text-accent/60 leading-normal">Use the restore button above to populate active framework proposals.</p>
+                        </div>
+                    `;
+                    return;
+                }
+
+                state.proposals.forEach(prop => {
+                    const isSelected = state.selectedId === prop.id;
+                    const card = document.createElement('div');
+                    card.className = `p-6 bg-panel border ${isSelected ? 'border-accent bg-accent/[0.01]' : 'border-border'} hover:border-accent/40 rounded-xl flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 transition-all duration-300 group cursor-pointer`;
+                    card.setAttribute('role', 'button');
+                    card.setAttribute('tabindex', '0');
+
+                    const statusClass = statusStyles[prop.status] || 'border-border text-secondaryText';
+
+                    card.innerHTML = `
+                        <div class="space-y-1.5 flex-grow">
+                            <div class="flex items-center gap-2 flex-wrap">
+                                <span class="text-[9px] font-mono text-secondaryText uppercase tracking-wider">${prop.category}</span>
+                                <span class="text-[9px] font-mono border px-2 py-0.5 rounded-full ${statusClass}">
+                                    ${prop.status}
+                                </span>
+                            </div>
+                            <h3 class="text-xs font-semibold text-white tracking-tight group-hover:text-accent transition-colors duration-200">${prop.title}</h3>
+                            <p class="text-xs text-secondaryText font-light leading-relaxed max-w-2xl">${prop.description}</p>
+                            <div class="text-[9px] font-mono text-secondaryText/60 flex items-center gap-1.5">
+                                <span>PROPOSAL LOGGED:</span>
+                                <span>${parseRelativeTime(prop.createdAt)}</span>
+                            </div>
+                        </div>
+                        <button type="button" tabindex="-1" class="w-full sm:w-auto px-4 py-2 text-[10px] font-mono uppercase tracking-widest rounded-lg border ${isSelected ? 'bg-accent/10 border-accent/30 text-accent shadow-[0_0_12px_rgba(0,210,255,0.1)]' : 'bg-black border-border text-secondaryText group-hover:text-white'} transition-all duration-200 pointer-events-none">
+                            Review // ➔
+                        </button>
+                    `;
+
+                    const executeSelection = () => {
+                        selectProposal(prop.id);
+                        switchTab('workspace'); // Shift directly into Screen 2 Workspace parameters
+                    };
+
+                    card.addEventListener('click', executeSelection);
+                    card.addEventListener('keydown', (e) => {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                            e.preventDefault();
+                            executeSelection();
+                        }
+                    });
+
+                    proposalsList.appendChild(card);
+                });
+            }
+
+            // Screen 2: Render Workspace Selection details
+            function renderWorkspace() {
+                if (!state.selectedId) {
+                    workspaceActive.classList.add('hidden');
+                    workspaceEmpty.classList.remove('hidden');
+                    return;
+                }
+
+                workspaceEmpty.classList.add('hidden');
+                workspaceActive.classList.remove('hidden');
+
+                const item = state.proposals.find(p => p.id === state.selectedId);
+                if (!item) {
+                    state.selectedId = null;
+                    renderWorkspace();
+                    return;
+                }
+
+                activeTitle.textContent = item.title;
+                activeCategory.textContent = item.category;
+                
+                activeStatusText.textContent = item.status;
+                activeStatusBadge.className = `inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full border text-[9px] font-mono uppercase ${statusStyles[item.status] || 'border-border text-secondaryText'}`;
+
+                activeDescription.textContent = item.description;
+                activePurpose.textContent = item.purpose;
+                activeReason.textContent = item.reason;
+                activeTime.textContent = parseLocalTime(item.createdAt);
+            }
+
+            // Screen 3: Render Approved Ledger List
+            function renderApprovedLedger() {
+                approvedGrid.innerHTML = '';
+                badgeApproved.textContent = state.approved.length;
+
+                if (state.approved.length === 0) {
+                    approvedGrid.innerHTML = `
+                        <div class="p-12 text-center bg-panel border border-border border-dashed rounded-xl col-span-full space-y-2">
+                            <p class="text-xs text-secondaryText font-light">Approved database holds no governance records.</p>
+                            <p class="text-[10px] text-accent/60 leading-normal">Approved items processed inside Evaluation Workspace will populate here.</p>
+                        </div>
+                    `;
+                    return;
+                }
+
+                state.approved.forEach(item => {
+                    const card = document.createElement('div');
+                    card.className = 'p-6 bg-panel border border-border rounded-xl space-y-4 flex flex-col justify-between transition-all duration-300';
+                    card.innerHTML = `
+                        <div class="space-y-3">
+                            <div class="flex justify-between items-center">
+                                <span class="text-[9px] font-mono text-accent uppercase tracking-widest">${item.category}</span>
+                                <div class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full border border-emerald-500/20 bg-emerald-500/5 text-[9px] font-mono text-emerald-400">
+                                    <span>●</span>
+                                    <span class="uppercase">${item.status}</span>
+                                </div>
+                            </div>
+                            <h4 class="text-xs font-semibold text-white tracking-tight">${item.title}</h4>
+                            <p class="text-xs text-secondaryText font-light leading-relaxed">${item.description}</p>
+                        </div>
+                        <div class="text-[9px] font-mono text-secondaryText/50 pt-2 border-t border-border flex justify-between items-center">
+                            <span>DEC_ID: ${item.decisionId}</span>
+                            <span>APPROVED: ${parseRelativeTime(item.approvedAt)}</span>
+                        </div>
+                    `;
+                    approvedGrid.appendChild(card);
+                });
+            }
+
+            // Screen 4: Render Revisions & Archived Backlog List
+            function renderBacklog() {
+                revisionsList.innerHTML = '';
+                archivedList.innerHTML = '';
+
+                badgeRevisions.textContent = state.revisions.length;
+                badgeArchived.textContent = state.archived.length;
+
+                // Render Revisions Request cards
+                if (state.revisions.length === 0) {
+                    revisionsList.innerHTML = `
+                        <div class="p-6 text-center bg-panel border border-border border-dashed rounded-xl">
+                            <p class="text-[10px] text-secondaryText font-light">No revision requests active.</p>
+                        </div>
+                    `;
+                } else {
+                    state.revisions.forEach(item => {
+                        const card = document.createElement('div');
+                        card.className = 'p-5 bg-panel border border-border rounded-xl space-y-3';
+                        card.innerHTML = `
+                            <div class="flex justify-between items-center text-[9px] font-mono">
+                                <span class="text-yellow-500 uppercase font-medium">REVISION REQUIRED</span>
+                                <span class="text-secondaryText/60">${parseRelativeTime(item.returnedAt)}</span>
+                            </div>
+                            <h4 class="text-xs font-semibold text-white tracking-tight">${item.title}</h4>
+                            <div class="bg-black/30 border border-border p-3 rounded-lg text-[10px] text-secondaryText">
+                                <span class="text-[9px] font-mono text-yellow-500/80 block mb-1">REVISION DIRECTIVES:</span>
+                                <p class="font-light leading-normal">${item.notes}</p>
+                            </div>
+                        `;
+                        revisionsList.appendChild(card);
+                    });
+                }
+
+                // Render Archived Decisions list
+                if (state.archived.length === 0) {
+                    archivedList.innerHTML = `
+                        <div class="p-6 text-center bg-panel border border-border border-dashed rounded-xl">
+                            <p class="text-[10px] text-secondaryText font-light">No deprecated rejections on record.</p>
+                        </div>
+                    `;
+                } else {
+                    state.archived.forEach(item => {
+                        const card = document.createElement('div');
+                        card.className = 'p-5 bg-panel border border-border rounded-xl space-y-3';
+                        card.innerHTML = `
+                            <div class="flex justify-between items-center text-[9px] font-mono">
+                                <span class="text-red-400 uppercase font-medium">ARCHIVED & REJECTED</span>
+                                <span class="text-secondaryText/60">${parseRelativeTime(item.archivedAt)}</span>
+                            </div>
+                            <h4 class="text-xs font-semibold text-white tracking-tight">${item.title}</h4>
+                            <div class="bg-black/30 border border-border p-3 rounded-lg text-[10px] text-secondaryText">
+                                <span class="text-[9px] font-mono text-red-400/80 block mb-1">ARCHIVE REASON:</span>
+                                <p class="font-light leading-normal">${item.reason}</p>
+                            </div>
+                        `;
+                        archivedList.appendChild(card);
+                    });
+                }
+            }
+
+            // Screen 5: Render Chronological Telemetry Feed Logs
+            function renderTimeline() {
+                if (state.timeline.length === 0) {
+                    timelineFlow.classList.add('hidden');
+                    timelineEmpty.classList.remove('hidden');
+                    return;
+                }
+
+                timelineEmpty.classList.add('hidden');
+                timelineFlow.classList.remove('hidden');
+                timelineFlow.innerHTML = '';
+
+                state.timeline.forEach(log => {
+                    const node = document.createElement('div');
+                    node.className = 'relative flex items-start gap-3 text-xs animate-fade-in-up';
+                    
+                    let statusDotColor = 'bg-accent shadow-[0_0_8px_rgba(0,210,255,0.5)]';
+                    if (log.type === 'revision') statusDotColor = 'bg-yellow-500 shadow-[0_0_8px_rgba(245,158,11,0.5)]';
+                    if (log.type === 'archive') statusDotColor = 'bg-red-500 shadow-[0_0_8px_rgba(239,68,68,0.5)]';
+
+                    node.innerHTML = `
+                        <span class="absolute left-[-21px] top-1.5 w-2.5 h-2.5 rounded-full border border-black ${statusDotColor}"></span>
+                        <div class="space-y-0.5">
+                            <p class="text-white font-light text-[11px] leading-relaxed">${log.message}</p>
+                            <span class="text-[9px] font-mono text-secondaryText/60 block">${parseLocalTime(log.timestamp)}</span>
+                        </div>
+                    `;
+                    timelineFlow.appendChild(node);
+                });
+            }
+
+            // Global Consolidated Screen Render Engine
+            function reRenderAllScreens() {
+                renderProposalsGrid();
+                renderWorkspace();
+                renderApprovedLedger();
+                renderBacklog();
+                renderTimeline();
+            }
+
+            // --- USER WORKFLOW ACTIONS CONTROLLERS ---
+
+            function selectProposal(id) {
+                state.selectedId = id;
+                reviewNotesInput.value = ''; // Reset notes field on change
+                renderProposalsGrid();
+                renderWorkspace();
+                syncTabIndicators();
+            }
+
+            function handleApproveProposal() {
+                if (!state.selectedId) return;
+
+                const index = state.proposals.findIndex(p => p.id === state.selectedId);
+                if (index === -1) return;
+
+                const proposal = state.proposals[index];
+
+                runConsensusSimulation(proposal, 'Approved', () => {
+                    const randValue = Math.floor(1000 + Math.random() * 9000);
+                    const decisionId = `DEC-GOV-${randValue}`;
+
+                    const approvedRecord = {
+                        decisionId: decisionId,
+                        title: proposal.title,
+                        category: proposal.category,
+                        description: proposal.description,
+                        approvedAt: new Date().toISOString(),
+                        status: 'Approved'
+                    };
+
+                    state.approved.unshift(approvedRecord);
+                    state.proposals.splice(index, 1);
+
+                    // Push chronological telemetry feed
+                    state.timeline.unshift({
+                        id: 'log-' + Date.now(),
+                        message: `Proposal approved: "${proposal.title}" committed into verified ledger blocks as ${decisionId}.`,
+                        timestamp: new Date().toISOString(),
+                        type: 'approved'
+                    });
+
+                    state.selectedId = null;
+
+                    commitState();
+                    reRenderAllScreens();
+
+                    // Transition to Approved Ledger screen Tab 3
+                    switchTab('approved');
+
+                    triggerToast('Proposal Approved', 'Governance decision successfully recorded.');
+                });
+            }
+
+            function handleRequestRevision() {
+                if (!state.selectedId) return;
+
+                const index = state.proposals.findIndex(p => p.id === state.selectedId);
+                if (index === -1) return;
+
+                const proposal = state.proposals[index];
+                const notes = reviewNotesInput.value.trim() || 'Returned for refinement without specific comments.';
+
+                runConsensusSimulation(proposal, 'Revision Requested', () => {
+                    const revisionRecord = {
+                        id: proposal.id,
+                        title: proposal.title,
+                        category: proposal.category,
+                        description: proposal.description,
+                        notes: notes,
+                        returnedAt: new Date().toISOString()
+                    };
+
+                    state.revisions.unshift(revisionRecord);
+                    state.proposals.splice(index, 1);
+
+                    state.timeline.unshift({
+                        id: 'log-' + Date.now(),
+                        message: `Proposal revision requested: "${proposal.title}" returned for improvement.`,
+                        timestamp: new Date().toISOString(),
+                        type: 'revision'
+                    });
+
+                    state.selectedId = null;
+
+                    commitState();
+                    reRenderAllScreens();
+
+                    // Transition back to Backlog screen Tab 4
+                    switchTab('backlog');
+
+                    triggerToast('Revision Requested', 'Proposal returned for improvement.', true);
+                });
+            }
+
+            function handleRejectProposal() {
+                if (!state.selectedId) return;
+
+                const index = state.proposals.findIndex(p => p.id === state.selectedId);
+                if (index === -1) return;
+
+                const proposal = state.proposals[index];
+                const reasonText = reviewNotesInput.value.trim() || 'Deprecated and archived without explicit reject rationale.';
+
+                runConsensusSimulation(proposal, 'Rejected', () => {
+                    const archiveRecord = {
+                        id: proposal.id,
+                        title: proposal.title,
+                        category: proposal.category,
+                        description: proposal.description,
+                        reason: reasonText,
+                        archivedAt: new Date().toISOString(),
+                        status: 'Rejected'
+                    };
+
+                    state.archived.unshift(archiveRecord);
+                    state.proposals.splice(index, 1);
+
+                    state.timeline.unshift({
+                        id: 'log-' + Date.now(),
+                        message: `Proposal archived: "${proposal.title}" rejected and deprecated from system memory.`,
+                        timestamp: new Date().toISOString(),
+                        type: 'archive'
+                    });
+
+                    state.selectedId = null;
+
+                    commitState();
+                    reRenderAllScreens();
+
+                    // Transition back to Backlog screen Tab 4
+                    switchTab('backlog');
+
+                    triggerToast('Proposal Archived', 'Proposal archived successfully.', false, true);
+                });
+            }
+
+            // --- TAB BAR INTERACTION HOOKS ---
+            tabProposals.addEventListener('click', () => switchTab('proposals'));
+            tabWorkspace.addEventListener('click', () => switchTab('workspace'));
+            tabApproved.addEventListener('click', () => switchTab('approved'));
+            tabBacklog.addEventListener('click', () => switchTab('backlog'));
+            tabPrinciples.addEventListener('click', () => switchTab('principles'));
+
+            btnGotoProposals.addEventListener('click', () => switchTab('proposals'));
+
+            // Core CTA action trigger listeners
+            btnApprove.addEventListener('click', handleApproveProposal);
+            btnRevision.addEventListener('click', handleRequestRevision);
+            btnReject.addEventListener('click', handleRejectProposal);
+
+            // Reseed initial default proposals queue
+            btnReseed.addEventListener('click', () => {
+                state.proposals = [...initialSeeds];
+                state.selectedId = null;
+                commitState();
+
+                reRenderAllScreens();
+                switchTab('proposals');
+                triggerToast('Proposals Reset', 'Ecosystem framework proposals have been successfully restored.');
+            });
+
+            // Wipe historical databases cache
+            btnClearArchive.addEventListener('click', () => {
+                state.approved = [];
+                state.revisions = [];
+                state.archived = [];
+                state.timeline = [];
+                state.selectedId = null;
+                commitState();
+
+                reRenderAllScreens();
+                triggerToast('Registry Wiped', 'Governance resolutions and feed logs have been cleared.', false, true);
+            });
+
+            // --- SYSTEM INITIALIZATION MATRIX ---
+            fetchState();
+            reRenderAllScreens();
+            switchTab('proposals'); // Default initialized active tab screen
+        });
+    </script>
+</body>
+</html>
